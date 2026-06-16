@@ -94,6 +94,9 @@
 #include <sys/ioctl.h>
 /* and signals */
 #include <signal.h>
+/* string and time functions */
+#include <string.h>
+#include <time.h>
 
 #define _ASSIGNED_PORT_ 5151; /* port to use for socket communications */
 
@@ -189,6 +192,37 @@ const char one = '1';
 #endif
 
 /* Subs */
+
+/* Forward declarations / prototypes */
+int  alarm_set( unsigned int seconds, int enabled );
+void alarm_disable( void );
+void alarm_exit_enable( void );
+void alarm_exit_disable( void );
+void alarm_handler( void );
+void usage( void );
+void clean_up( void );
+void generate_command_set( char *argv[], int fd, int sock_mode );
+void parse_command_line( int argc, char **argv, int sock_mode );
+void report_reply_data_socket( int socket );
+int  check_socket( int sock, char *greeting, char *prompt );
+int  close_socket( int sock );
+void report_reply_data( void );
+void decipher_radio_reply( char *input_buffer, int len );
+int  match_and_update( char *input_buffer, char *match_string, int length,
+		       char *output_location, int term );
+void write_check( int len_sent, int len_string );
+int  send_command_get_reply( int fd, char *sig_query, char *input_buffer );
+void restore_serial( int fd, struct termios *way_it_was );
+void set_serial( int fd, struct termios *options, struct termios *way_it_was );
+int  open_port( char *port_name );
+void close_port( int fd );
+int  get_radio_reply( char *input_buffer, int fd );
+int  init( int fd, int init_done, char *input_buffer );
+int  figure_mode( char *raw_mode, char *mode, int default_mode,
+		  int opt_off, int sock_mode );
+int  figure_filter( char *raw_filter, char *filter, int default_filter,
+		    int opt_off, int sock_mode );
+int  figure_freq( char *freq_command, char *freq_command_output, double freq );
 
 /* The alarm signal stuff */
 int alarm_set( unsigned int seconds, int enabled ) {
@@ -388,8 +422,8 @@ void generate_command_set( char *argv[], int fd, int sock_mode ) {
   /* generate a command set */
   /* first, the frequency stuff..... */
   strncpy( cmd.freq_command, "K0", 3 );
-  strcat( cmd.freq_command, 
-	  cmd_line.freq_command_output, 
+  strncat( cmd.freq_command,
+	  cmd_line.freq_command_output,
 	  strlen( cmd_line.freq_command_output ) );
   strcat( cmd.freq_command, cmd_line.mode );
   strcat( cmd.freq_command, cmd_line.filter );
@@ -996,7 +1030,7 @@ int match_and_update( char *input_buffer,
       /* was a match, has been updated, and now let us check and make sure */
       /* than an illegal char is not in the string. If there is one in the */
       /* string, we will NULL out the contents of the string */
-      if ( strpbrk( output_location, &not_normal_char ) ) {
+      if ( strpbrk( output_location, not_normal_char ) ) {
 	/* It did have a 'bad' char in the string */
 	*output_location = 0; 
 	/* for now I will still exit with a match ok status, but I need to */
