@@ -1,6 +1,6 @@
 # PCRD - PCR-1000 Control Software for Linux/UNIX
 
-![PCR-1000 Radio](pcr1000.jpg)
+![PCR-1000 Radio](docs/pcr1000.jpg)
 
 ## PCRD PCR-1000 Control Daemon / Command Line Interface
 
@@ -178,7 +178,7 @@ Build from source in this repository — see [pcrd.c](https://github.com/CRCinAU
 
 ## Release Notes
 
-View version history and changes in [pcrd_rel_notes.md](https://github.com/CRCinAU/pcrd/blob/master/pcrd_rel_notes.md) to decide whether to upgrade.
+View version history and changes in [pcrd_rel_notes.md](https://github.com/CRCinAU/pcrd/blob/master/docs/pcrd_rel_notes.md) to decide whether to upgrade.
 
 ---
 
